@@ -1,0 +1,9 @@
+setting,perturbation,episodes,successes,success_pct,ci95_low,ci95_high,vs_baseline_pts
+baseline,none,20,16,80.0,58.4,91.9,+0.0
+dark_0.6,brightness=0.6,20,7,35.0,18.1,56.7,-45.0
+noise_0.15,noise=0.15,20,11,55.0,34.2,74.2,-25.0
+camera_shift_8px,shift=8,20,13,65.0,43.3,81.9,-15.0
+occlusion_30pct,occlusion=0.3,20,0,0.0,0.0,16.1,-80.0
+state_noise_20,state_noise=20,20,0,0.0,0.0,16.1,-80.0
+latency_3,latency=3,20,6,30.0,14.5,51.9,-50.0
+action_noise_20,action_noise=20,20,2,10.0,2.8,30.1,-70.0

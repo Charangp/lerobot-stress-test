@@ -1,0 +1,15 @@
+[project]
+name = "lerobot-stress-test"
+version = "0.1.0"
+description = "Test series for imitation-learning policies in simulation: how does success rate change when the camera, sensors or compute get worse?"
+requires-python = ">=3.10"
+dependencies = ["lerobot[pusht,training,diffusion]>=0.7", "matplotlib", "pillow"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["stresstest*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
