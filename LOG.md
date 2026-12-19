@@ -23,7 +23,7 @@ Short notes on what I tried and what happened, including what didn't work.
   motor noise 2/20, position noise 0/20, occlusion 0/20 (clearly worse).
 - Two zeros looked suspicious, so I checked before trusting them: the saved policy views show the disturbance
   applied as intended, the videos show the T being pushed but left in the wrong place, and the average best
-  coverage (0.12 for occlusion, 0.51 for position noise) shows the policy is not simply frozen.
+  reward (0.12 for occlusion, 0.51 for position noise; 1.0 = success) shows the policy is not simply frozen.
 - Surprise: the camera shift barely mattered. The training used random 84 x 84 crops from 96 x 96 images, so shifts
   of this size were in the training data. Darker light was not.
 

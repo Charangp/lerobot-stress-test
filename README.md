@@ -42,12 +42,13 @@ mount, the lighting, the sensors, or the compute.
 ## Results
 
 Pretrained `lerobot/diffusion_pusht`, run by `lerobot-eval` on a Mac (Apple GPU), 20 episodes per setting.
-Success means the T covers more than 95% of the target. "Coverage" is the best coverage the T reached in an episode,
-averaged over the 20 episodes; it shows how close the failures came.
+Success means the T covers more than 95% of the target. The simulator's reward is coverage ÷ 0.95, capped at 1.0, so
+1.0 means success. "Best reward" is the highest reward an episode reached, averaged over the 20 episodes; it shows how
+close the failures came (0.87 means about 83% of the target covered).
 
 ![Success rate per setting](results/robustness.png)
 
-| What changed | Setting | Success | 95% interval | Avg. coverage | Verdict |
+| What changed | Setting | Success | 95% interval | Best reward | Verdict |
 |---|---|---|---|---|---|
 | Nothing (baseline) | | **16/20 (80%)** | 58-92% | 0.97 | reference |
 | Camera moved | image shifted 8 px | 13/20 (65%) | 43-82% | 0.95 | within noise |
@@ -68,15 +69,15 @@ units is about 4% of its width. Full table: `results/summary.md`. Videos of a su
   84 x 84, so the policy has already seen shifts of up to 12 pixels. Darker light was never in training, and success
   fell from 80% to 35%. Data augmentation decides robustness more than the model does.
 - **Losing sight of the object is fatal.** With a square over 30% of the image, the policy never succeeded (0/20)
-  and barely moved the T towards the target (coverage 0.12). In episodes where the square covered the T, it had no
+  and barely moved the T onto the target (best reward 0.12). In episodes where the square covered the T, it had no
   way to recover.
 - **The policy trusts its own position reading completely.** Noise of about 4% of the workspace on that reading gave
-  0/20: it pushed in roughly the right direction (coverage 0.51) but never precisely. On a real robot, clean state
+  0/20: it pushed in roughly the right direction (best reward 0.51) but never precisely. On a real robot, clean state
   estimation matters as much as the camera.
-- **Latency and motor noise make it imprecise rather than lost.** Both kept coverage at 0.87, close to the goal, but
+- **Latency and motor noise make it imprecise rather than lost.** Both reached a best reward of 0.87 (about 83% covered), close to the goal, but
   only 30% and 10% got over the 95% line. Diffusion Policy plans 16 steps and executes 8 before looking again; a
   0.3 s delay means every correction arrives too late for the final, precise push.
-- **Success rate alone hides how a policy fails.** The coverage column separates "lost" (occlusion, 0.12) from
+- **Success rate alone hides how a policy fails.** The best-reward column separates "lost" (occlusion, 0.12) from
   "almost there" (latency, 0.87), and the fix is different for each.
 
 **What I would do next**
